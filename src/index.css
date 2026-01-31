@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Forest-inspired dark theme */
+    --background: 152 40% 8%;
+    --foreground: 60 30% 96%;
+
+    --card: 152 35% 12%;
+    --card-foreground: 60 30% 96%;
+
+    --popover: 152 35% 12%;
+    --popover-foreground: 60 30% 96%;
+
+    /* Green primary - forest green */
+    --primary: 142 50% 45%;
+    --primary-foreground: 60 30% 96%;
+
+    /* Secondary - darker green */
+    --secondary: 152 40% 18%;
+    --secondary-foreground: 60 30% 96%;
+
+    /* Muted */
+    --muted: 152 30% 20%;
+    --muted-foreground: 150 15% 60%;
+
+    /* Accent - warm yellow/gold like the road */
+    --accent: 45 90% 55%;
+    --accent-foreground: 152 40% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 30% 96%;
+
+    --border: 152 30% 22%;
+    --input: 152 30% 22%;
+    --ring: 142 50% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --hero-gradient-start: 152 45% 35%;
+    --hero-gradient-end: 152 40% 15%;
+    --glow-primary: 142 50% 45%;
+    --text-subtle: 150 20% 75%;
+
+    /* Sidebar - keeping for compatibility */
+    --sidebar-background: 152 40% 10%;
+    --sidebar-foreground: 60 30% 96%;
+    --sidebar-primary: 142 50% 45%;
+    --sidebar-primary-foreground: 60 30% 96%;
+    --sidebar-accent: 152 35% 18%;
+    --sidebar-accent-foreground: 60 30% 96%;
+    --sidebar-border: 152 30% 22%;
+    --sidebar-ring: 142 50% 45%;
+  }
+
+  .dark {
+    --background: 152 40% 8%;
+    --foreground: 60 30% 96%;
+    --card: 152 35% 12%;
+    --card-foreground: 60 30% 96%;
+    --popover: 152 35% 12%;
+    --popover-foreground: 60 30% 96%;
+    --primary: 142 50% 45%;
+    --primary-foreground: 60 30% 96%;
+    --secondary: 152 40% 18%;
+    --secondary-foreground: 60 30% 96%;
+    --muted: 152 30% 20%;
+    --muted-foreground: 150 15% 60%;
+    --accent: 45 90% 55%;
+    --accent-foreground: 152 40% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 30% 96%;
+    --border: 152 30% 22%;
+    --input: 152 30% 22%;
+    --ring: 142 50% 45%;
+    --sidebar-background: 152 40% 10%;
+    --sidebar-foreground: 60 30% 96%;
+    --sidebar-primary: 142 50% 45%;
+    --sidebar-primary-foreground: 60 30% 96%;
+    --sidebar-accent: 152 35% 18%;
+    --sidebar-accent-foreground: 60 30% 96%;
+    --sidebar-border: 152 30% 22%;
+    --sidebar-ring: 142 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--text-subtle)) 100%);
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(50 85% 65%) 100%);
+  }
+
+  .bg-hero-gradient {
+    background: linear-gradient(180deg, 
+      hsl(var(--hero-gradient-start)) 0%, 
+      hsl(var(--hero-gradient-end)) 100%
+    );
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -10px hsl(var(--glow-primary) / 0.5);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px -5px hsl(var(--accent) / 0.4);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
